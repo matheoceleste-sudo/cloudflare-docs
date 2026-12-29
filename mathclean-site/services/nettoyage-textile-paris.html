@@ -100,8 +100,116 @@ gtag('js',new Date());gtag('config','G-B58TBB5DQL');gtag('config','GT-5DHFFMX6')
  ['pointerdown','keydown','touchstart'].forEach(function(e){
    window.addEventListener(e,load,{once:true,passive:true});});
 })();</script>
+<style>
+/* ============ PAGES PRESTATION — même traitement que l'accueil ============
+   La « feuille A4 » (colonne blanche de 1000 px sur fond gris) enfermait le
+   contenu ; le fond photo du subhero était par ailleurs annulé par la règle
+   background:transparent !important du thème clair. Portée : body.svcpage. */
+body.svcpage{
+  --ground:#f7f4ef;--sheet:#ffffff;--deep:#17150f;
+  --on-deep:#f4f0e6;--on-deep-soft:rgba(244,240,230,.72);
+  --hair:rgba(20,18,12,.10);--hair-deep:rgba(244,240,230,.16);
+  background:var(--ground) !important;
+}
+body.svcpage .band,body.svcpage .garanties,body.svcpage .autres{
+  background:transparent !important;padding-block:clamp(54px,6vw,88px) !important;
+}
+body.svcpage .band .wrap,body.svcpage .garanties .wrap,body.svcpage .autres .wrap,body.svcpage footer .wrap{
+  background:transparent;max-width:1180px;box-shadow:none;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-top:0;padding-bottom:0;
+}
+body.svcpage .band.alt{background:var(--sheet) !important;border-block:1px solid var(--hair)}
+body.svcpage .autres{background:var(--sheet) !important;border-top:1px solid var(--hair)}
+body.svcpage footer .wrap{padding-block:54px;border-top:1px solid var(--hair)}
+/* colonne de lecture centrée pour la partie rédactionnelle :
+   en pleine largeur, le texte courait sur 1180 px, illisible */
+body.svcpage .band:not(.alt) .wrap{max-width:900px}
+
+/* ---------- Héros ---------- */
+body.svcpage .journey{position:relative;background:var(--deep)}
+body.svcpage .hero.jstage{
+  position:relative;display:block;height:auto;min-height:0;overflow:visible;text-align:left;
+  background:var(--deep);
+  padding-top:clamp(100px,10vw,138px) !important;padding-bottom:0 !important;
+}
+body.svcpage .hero.jstage::after{content:none !important}
+body.svcpage .hx,body.svcpage .hrail{position:relative;z-index:2}
+body.svcpage .hx{
+  max-width:1180px;margin:0 auto;display:grid;align-items:center;
+  grid-template-columns:1.04fr .96fr;gap:clamp(32px,4.6vw,64px);
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-bottom:clamp(40px,5vw,64px);
+}
+body.svcpage .hx-crumb{font-size:.8rem;color:var(--on-deep-soft);margin-bottom:16px}
+body.svcpage .hx-crumb a{color:#d8b86a;text-decoration:none}
+body.svcpage .hx-crumb a:hover{text-decoration:underline}
+body.svcpage .hx h1{
+  font-family:var(--serif);font-weight:600;color:var(--on-deep);text-shadow:none;
+  font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.015em;
+  margin:0 0 18px;text-wrap:balance;
+}
+body.svcpage .hx h1 em{font-style:normal;color:#d8b86a;display:block}
+body.svcpage .hx-sub{color:var(--on-deep-soft);font-size:clamp(1rem,1.4vw,1.08rem);line-height:1.65;max-width:48ch;margin:0 0 24px}
+body.svcpage .hx-pills{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+body.svcpage .hx-pills span{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;
+  border:1px solid var(--hair-deep);color:var(--on-deep);font-size:.82rem;font-weight:500;
+}
+body.svcpage .hx-pills span::before{content:"";width:5px;height:5px;border-radius:50%;background:#d8b86a}
+body.svcpage .hx-btns{display:flex;flex-wrap:wrap;gap:12px}
+body.svcpage .hx-btns .btn{padding:15px 27px;font-size:.95rem}
+body.svcpage .hx-btns .b-or{
+  background:linear-gradient(135deg,#d8b86a,#a9822c);color:#1a1509;border:0;border-radius:99px;
+  font-weight:700;text-decoration:none;display:inline-flex;align-items:center;
+  box-shadow:0 10px 30px -12px rgba(216,184,106,.65);
+}
+body.svcpage .hx-btns .b-line{
+  border:1px solid rgba(244,240,230,.4);color:var(--on-deep);border-radius:99px;
+  text-decoration:none;display:inline-flex;align-items:center;font-weight:600;
+}
+body.svcpage .hx-btns .b-line:hover{border-color:#d8b86a;color:#d8b86a}
+body.svcpage .hx-shot{position:relative}
+body.svcpage .hx-shot img{
+  display:block;width:100%;height:clamp(320px,38vw,460px);object-fit:cover;object-position:center;
+  border-radius:4px 4px 56px 4px;box-shadow:0 34px 66px -34px rgba(0,0,0,.8);
+}
+body.svcpage .hx-note{
+  position:absolute;left:-14px;bottom:24px;background:var(--sheet);color:#14120d;border-radius:3px;
+  padding:12px 17px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);display:flex;align-items:center;gap:11px;max-width:86%;
+}
+body.svcpage .hx-note .stars{color:#a9822c;font-size:.9rem;letter-spacing:1px}
+body.svcpage .hx-note b{display:block;font-size:.86rem;line-height:1.3}
+body.svcpage .hx-note small{color:#5f5a4e;font-size:.75rem}
+/* ---------- Bandeau de réassurance ---------- */
+body.svcpage .hrail{border-top:1px solid var(--hair-deep)}
+body.svcpage .hrail-in{
+  max-width:1180px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+}
+body.svcpage .hrail-in::-webkit-scrollbar{display:none}
+body.svcpage .hrail-in > div{
+  flex:1 0 auto;display:flex;flex-direction:column;gap:3px;white-space:nowrap;
+  padding:18px clamp(16px,2vw,26px);border-right:1px solid var(--hair-deep);
+}
+body.svcpage .hrail-in > div:first-child{padding-left:0}
+body.svcpage .hrail-in > div:last-child{border-right:0}
+body.svcpage .hrail b{font-size:.92rem;font-weight:600;color:var(--on-deep)}
+body.svcpage .hrail span{font-size:.75rem;color:#d8b86a;letter-spacing:.04em}
+@media (max-width:900px){
+  body.svcpage .hx{grid-template-columns:1fr;gap:30px;padding-bottom:34px}
+  body.svcpage .hx-shot{order:-1}
+  body.svcpage .hx-shot img{height:clamp(210px,46vw,300px);border-radius:3px 3px 40px 3px}
+  body.svcpage .hx-note{left:10px;bottom:-14px}
+  body.svcpage .hero.jstage{padding-top:92px !important}
+}
+@media (max-width:560px){body.svcpage .hrail-in > div{padding:15px 15px}body.svcpage .hrail-in > div:first-child{padding-left:0}}
+</style>
 </head>
-<body>
+<body class="svcpage">
 <header class="nav">
   <a class="brand" href="../index.html"><svg viewBox="0 0 64 64" class="lion" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7cd86"/><stop offset="1" stop-color="#9c7a2e"/></linearGradient></defs><circle cx="32" cy="32" r="28.5" fill="none" stroke="url(#lg)" stroke-width="2.5"/><text x="32" y="34" text-anchor="middle" dominant-baseline="central" font-family="&#39;Cormorant Garamond&#39;,Georgia,serif" font-size="27" font-weight="600" fill="url(#lg)">MC</text></svg> Math<b>Clean</b></a>
   <nav class="menu">
@@ -128,28 +236,36 @@ gtag('js',new Date());gtag('config','G-B58TBB5DQL');gtag('config','GT-5DHFFMX6')
   </nav>
   <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
-<section class="subhero" style="background-image:linear-gradient(rgba(10,10,12,.82),rgba(10,10,12,.88)),url('../assets/photos/canape-nettoyage.webp');background-size:cover;background-position:center">
-  <div class="wrap">
-    <div class="crumb reveal in"><a href="../index.html">Accueil</a> · Nettoyage de canapé</div>
-    <h1 class="reveal in">Nettoyage textile <span class="or">à Paris</span></h1>
-    <p class="reveal in">Redonnez vie à votre canapé : shampoing en profondeur, détachage et désinfection des tissus, à domicile partout en Île-de-France.</p>
-    <div style="margin-top:26px" class="reveal in"><a href="../reservation.html?service=Nettoyage%20de%20canap%C3%A9" class="btn btn-or">Demander un devis <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
-</section>
-<section class="band alt">
-  <div class="wrap">
-    <div class="svc-anim">
-      <img class="svc-shot" src="../assets/photos/canape-nettoyage.webp" alt="Nettoyage de canapé en profondeur à domicile en Île-de-France" loading="lazy" decoding="async" width="1100" height="688">
-      <div class="txt reveal">
-        <span class="eyebrow">En action</span>
-        <h3>Des tissus comme neufs</h3>
-        <p>Injection-extraction et brossage en profondeur : la mousse fait remonter la saleté incrustée.</p>
-        <div class="mini"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Tous tissus</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Anti-acariens</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Séchage rapide</span></div>
-        <div style="margin-top:24px"><a href="../reservation.html?service=Nettoyage%20de%20canap%C3%A9" class="btn btn-or">Réserver cette prestation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<!-- ============ HÉROS ============ -->
+<div class="journey" id="journey">
+  <section class="hero jstage" id="jstage">
+    <div class="hx">
+      <div class="hx-txt">
+        <nav class="hx-crumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> · Nettoyage textile</nav>
+        <h1>Nettoyage textile<em>à Paris</em></h1>
+        <p class="hx-sub">Redonnez vie à votre canapé : shampoing en profondeur, détachage et désinfection des tissus, à domicile partout en Île-de-France.</p>
+        <div class="hx-pills"><span>Tous tissus</span><span>Anti-acariens</span><span>Séchage rapide</span></div>
+        <div class="hx-btns">
+          <a href="../reservation.html?service=Nettoyage%20de%20canap%C3%A9" class="btn b-or">Réserver cette prestation</a>
+          <a href="tel:+33623075259" class="btn b-line">06&nbsp;23&nbsp;07&nbsp;52&nbsp;59</a>
+        </div>
+      </div>
+      <div class="hx-shot">
+        <img src="../assets/photos/canape-nettoyage.webp" alt="Nettoyage de canapé en profondeur à domicile en Île-de-France" width="1100" height="825" fetchpriority="high" decoding="async">
+        <div class="hx-note"><span class="stars">★★★★★</span><div><b>5,0 sur Google</b><small>Avis vérifiés de nos clients</small></div></div>
       </div>
     </div>
-  </div>
-</section>
+    <div class="hrail"><div class="hrail-in">
+      <div><b>Sous 24 h</b><span>Délai moyen</span></div>
+      <div><b>7j/7</b><span>Week-end compris</span></div>
+      <div><b>Devis gratuit</b><span>Sans engagement</span></div>
+      <div><b>8 départements</b><span>Paris &amp; Île-de-France</span></div>
+      <div><b>06 23 07 52 59</b><span>Réponse immédiate</span></div>
+    </div></div>
+  </section>
+</div>
+
+
 <section class="band">
   <div class="wrap prose"><h2>Le nettoyage textile en profondeur : canapé, matelas, tapis</h2>
 <p>MathClean prend soin de tous vos textiles d'ameublement à Paris et en Île-de-France : <b>canapés</b> en tissu ou en cuir, <b>matelas</b>, <b>tapis</b> et <b>moquettes</b>. Une seule équipe, une seule intervention, un matériel professionnel d'injection-extraction et des produits sûrs pour vos enfants comme pour vos animaux.</p>
@@ -254,10 +370,10 @@ gtag('js',new Date());gtag('config','G-B58TBB5DQL');gtag('config','GT-5DHFFMX6')
     <div class="autres-grid">
         <a class="autre-card" href="../services/nettoyage-automobile-paris.html"><img class="ac-img" src="../assets/photos/auto-interieur-vw.webp" alt="Nettoyage automobile et detailing intérieur d'une voiture à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage automobile à Paris</span></a>
         <a class="autre-card" href="../services/nettoyage-avion-paris.html"><img class="ac-img" src="https://images.pexels.com/photos/20562278/pexels-photo-20562278.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=420&amp;q=70" alt="Nettoyage intérieur d'un avion privé à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage d'avion à Paris</span></a>
-        <a class="autre-card" href="../services/nettoyage-terrasse-paris.html"><img class="ac-img" src="https://images.pexels.com/photos/17418139/pexels-photo-17418139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=420&amp;q=70" alt="Nettoyage d'une terrasse extérieure à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage de terrasse à Paris</span></a>
+        <a class="autre-card" href="../services/nettoyage-terrasse-paris.html"><img class="ac-img" src="../assets/photos/ba-terrasse2-apres.webp" alt="Nettoyage d'une terrasse extérieure à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage de terrasse à Paris</span></a>
         <a class="autre-card" href="../services/nettoyage-vitres-paris.html"><img class="ac-img" src="../assets/photos/vitre-controle.webp" alt="Vitrage contrôlé après nettoyage à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage de vitres à Paris</span></a>
-        <a class="autre-card" href="../services/nettoyage-locaux-paris.html"><img class="ac-img" src="https://images.pexels.com/photos/6195273/pexels-photo-6195273.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=420&amp;q=70" alt="Nettoyage de locaux commerciaux à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage de locaux &amp; bureaux à Paris</span></a>
-        <a class="autre-card" href="../services/nettoyage-fin-de-chantier-paris.html"><img class="ac-img" src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=420&amp;q=70" alt="Nettoyage de fin de chantier après travaux à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage fin de chantier à Paris</span></a>
+        <a class="autre-card" href="../services/nettoyage-locaux-paris.html"><img class="ac-img" src="../assets/photos/bureau-entreprise.webp" alt="Nettoyage de locaux commerciaux à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage de locaux &amp; bureaux à Paris</span></a>
+        <a class="autre-card" href="../services/nettoyage-fin-de-chantier-paris.html"><img class="ac-img" src="../assets/photos/intervention-3.webp" alt="Nettoyage de fin de chantier après travaux à Paris" loading="lazy" decoding="async" width="420" height="77"><span class="ac-name">Nettoyage fin de chantier à Paris</span></a>
     </div>
   </div>
 </section>
