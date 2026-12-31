@@ -78,6 +78,7 @@ document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>{
   'box-shadow:0 10px 32px rgba(0,0,0,.45);transition:transform .3s ease,box-shadow .3s ease}'+
   '.cta-dock a:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.55)}'+
   '.cta-dock svg{flex:0 0 18px}'+
+  '@media (min-width:901px){.cta-dock{transition:opacity .25s ease,visibility .25s}.cta-dock.efface{opacity:0;visibility:hidden}}'+
   '.cta-dock .d-call{background:linear-gradient(135deg,#c9a24b,#9c7a2e);color:#151004;'+
   'box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 0 1px rgba(231,205,134,.35)}'+
   '.cta-dock .d-quote{background:rgba(18,16,12,.92);color:#f6f3ec;border:1px solid rgba(231,205,134,.45);'+
@@ -110,6 +111,21 @@ document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>{
   }
   place();
   window.addEventListener('resize',place);
+
+  /* Sur ordinateur, la barre s'efface tant que les mêmes boutons sont déjà à l'écran
+     (en-tête, encart tarifs, bandeau « Un projet de nettoyage ? »), puis revient. */
+  var dej=document.querySelectorAll('.hx-btns,.offre,.cta-band'), vus=[];
+  if(dej.length && window.IntersectionObserver){
+    var oeil=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var i=vus.indexOf(e.target);
+        if(e.isIntersecting && i<0) vus.push(e.target);
+        if(!e.isIntersecting && i>-1) vus.splice(i,1);
+      });
+      d.classList.toggle('efface',vus.length>0);
+    },{threshold:.35});
+    dej.forEach(function(x){oeil.observe(x);});
+  }
   if(window.MutationObserver){
     new MutationObserver(place).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   }
@@ -164,7 +180,7 @@ const GOOGLE_PLACE_ID = ""; // ex : "ChIJN1t_tDeuEmsRUsoyG83frY4"
   var KEY='mcConsent';
   var val=null; try{ val=localStorage.getItem(KEY); }catch(e){}
   if(val==='yes'||val==='no') return;              /* choix déjà fait */
-  var pre=/\/(services|zones)\//.test(location.pathname)?'../':'';
+  var pre=/\/(services|zones|guides)\//.test(location.pathname)?'../':'';
   var b=document.createElement('div');
   b.className='ck-banner';
   b.setAttribute('role','dialog');
