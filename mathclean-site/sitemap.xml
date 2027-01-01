@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://mathclean.fr/</loc><priority>1.0</priority><changefreq>weekly</changefreq><lastmod>2026-12-31</lastmod>
+  <url><loc>https://mathclean.fr/</loc><priority>1.0</priority><changefreq>weekly</changefreq><lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://mathclean.fr/assets/og-image.png</image:loc></image:image></url>
-  <url><loc>https://mathclean.fr/a-propos.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2026-08-19</lastmod></url>
+  <url><loc>https://mathclean.fr/a-propos.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://mathclean.fr/zones.html</loc><priority>0.8</priority><changefreq>monthly</changefreq><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://mathclean.fr/reservation.html</loc><priority>0.9</priority><changefreq>monthly</changefreq><lastmod>2026-08-18</lastmod></url>
   <url><loc>https://mathclean.fr/services/nettoyage-textile-paris.html</loc><priority>0.8</priority><changefreq>monthly</changefreq><lastmod>2026-12-31</lastmod></url>
@@ -21,11 +21,11 @@
   <url><loc>https://mathclean.fr/zones/yvelines-78.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://mathclean.fr/zones/seine-et-marne-77.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://mathclean.fr/zones/val-doise-95.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://mathclean.fr/mentions-legales.html</loc><priority>0.2</priority><changefreq>yearly</changefreq><lastmod>2026-08-18</lastmod></url>
-  <url><loc>https://mathclean.fr/politique-confidentialite.html</loc><priority>0.2</priority><changefreq>yearly</changefreq><lastmod>2026-08-18</lastmod></url>
-  <url><loc>https://mathclean.fr/politique-cookies.html</loc><priority>0.2</priority><changefreq>yearly</changefreq><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://mathclean.fr/resultats.html</loc><priority>0.8</priority><changefreq>monthly</changefreq><lastmod>2026-09-05</lastmod></url>
-  <url><loc>https://mathclean.fr/galerie.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2026-09-05</lastmod></url>
+  <url><loc>https://mathclean.fr/mentions-legales.html</loc><priority>0.2</priority><changefreq>yearly</changefreq><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://mathclean.fr/politique-confidentialite.html</loc><priority>0.2</priority><changefreq>yearly</changefreq><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://mathclean.fr/politique-cookies.html</loc><priority>0.2</priority><changefreq>yearly</changefreq><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://mathclean.fr/resultats.html</loc><priority>0.8</priority><changefreq>monthly</changefreq><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://mathclean.fr/galerie.html</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://mathclean.fr/guides/</loc><priority>0.7</priority><changefreq>monthly</changefreq><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://mathclean.fr/guides/enlever-mousse-verte.html</loc><priority>0.6</priority><changefreq>yearly</changefreq><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://mathclean.fr/guides/entretien-bureaux-frequence.html</loc><priority>0.6</priority><changefreq>yearly</changefreq><lastmod>2026-09-04</lastmod></url>
@@ -44,5 +44,5 @@
   <url><loc>https://mathclean.fr/guides/tache-gras.html</loc><priority>0.6</priority><changefreq>yearly</changefreq><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://mathclean.fr/guides/tache-vin-rouge.html</loc><priority>0.6</priority><changefreq>yearly</changefreq><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://mathclean.fr/guides/vitres-sans-traces.html</loc><priority>0.6</priority><changefreq>yearly</changefreq><lastmod>2026-09-04</lastmod></url>
-  <url><loc>https://mathclean.fr/astuces-nettoyage.html</loc><priority>0.6</priority><changefreq>monthly</changefreq><lastmod>2026-08-18</lastmod></url>
+  <url><loc>https://mathclean.fr/astuces-nettoyage.html</loc><priority>0.6</priority><changefreq>monthly</changefreq><lastmod>2027-01-01</lastmod></url>
 </urlset>
